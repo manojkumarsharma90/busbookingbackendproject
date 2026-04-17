@@ -1,0 +1,32 @@
+package com.busbooking.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.busbooking.dto.SignUpRequestDto;
+import com.busbooking.service.BusBookingService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/auth")
+public class SignUpContoller {
+	
+
+    @Autowired
+    private BusBookingService service;
+
+    @PostMapping("/signup")
+    public ResponseEntity<String> signup(@Valid @RequestBody SignUpRequestDto dto) {
+
+        service.signup(dto);
+
+        return new ResponseEntity<>("user registred successfully ",HttpStatus.CREATED);
+
+}
+}

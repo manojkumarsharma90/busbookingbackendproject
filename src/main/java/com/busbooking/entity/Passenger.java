@@ -10,7 +10,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="Passenger")
+@Table(name="passenger")
 public class Passenger {
 	
 	@Id
@@ -88,13 +88,6 @@ public class Passenger {
 		this.busBooking = busBooking;
 	}
 
-	
-	
-	@Override
-	public String toString() {
-		return "Passenger [passengerId=" + passengerId + ", passengerName=" + passengerName + ", passengerAge="
-				+ passengerAge + ", seatNo=" + seatNo + "]";
-	}
 	
 	
 	

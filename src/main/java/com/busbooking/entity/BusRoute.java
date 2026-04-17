@@ -46,12 +46,6 @@ public class BusRoute {
 		this.dest = dest;
 	}
 
-	@Override
-	public String toString() {
-		return "Bus_route [routeId=" + routeId + ", src=" + src + ", dest=" + dest + "]";
-	}
-	
-	
 	
 	
 	
