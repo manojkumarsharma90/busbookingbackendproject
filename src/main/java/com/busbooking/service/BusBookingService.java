@@ -12,9 +12,13 @@ public interface BusBookingService {
 	
 	public List<RouteSchedule> getSchedules(String src,String dest,LocalDate dt);
 	
+	public RouteSchedule getSchedulebyId(Integer id);
+	
 	public BusBooking bookBus(BookingDto dto);
 		
 	
 	  public String signup(SignUpRequestDto dto);
+	  
+	  public List<String> getBookedSeats(Integer scheduleId);
 
 }

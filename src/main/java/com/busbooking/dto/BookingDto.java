@@ -9,7 +9,7 @@ public class BookingDto {
 	
 	private Integer schId;
 	
-	private Integer custId;
+//	private Integer custId;
 	
 	private List<PassengerDto> passenger;
 	
@@ -19,12 +19,12 @@ public class BookingDto {
 	}
 
 	
-	public BookingDto(LocalDate bookingDt, Integer schId, Integer custId, Integer noOfSeats,
+	public BookingDto(LocalDate bookingDt, Integer schId,  Integer noOfSeats,
 			List<PassengerDto> passenger) {
 		super();
 		this.bookingDt = bookingDt;
 		this.schId = schId;
-		this.custId = custId;
+//		this.custId = custId;
 		
 		this.passenger = passenger;
 	}
@@ -48,13 +48,13 @@ public class BookingDto {
 		this.schId = schId;
 	}
 
-	public Integer getCustId() {
-		return custId;
-	}
-
-	public void setCustId(Integer custId) {
-		this.custId = custId;
-	}
+//	public Integer getCustId() {
+//		return custId;
+//	}
+//
+//	public void setCustId(Integer custId) {
+//		this.custId = custId;
+//	}
 
 
 

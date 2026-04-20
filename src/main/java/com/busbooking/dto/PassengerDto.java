@@ -6,7 +6,7 @@ public class PassengerDto {
 	
 	private Integer age;
 	
-	private Integer seatNo;
+	private String seatNo;
 
 	public String getName() {
 		return name;
@@ -24,11 +24,11 @@ public class PassengerDto {
 		this.age = age;
 	}
 
-	public Integer getSeatNo() {
+	public String getSeatNo() {
 		return seatNo;
 	}
 
-	public void setSeatNo(Integer seatNo) {
+	public void setSeatNo(String seatNo) {
 		this.seatNo = seatNo;
 	}
 
@@ -36,7 +36,7 @@ public class PassengerDto {
 		super();
 	}
 
-	public PassengerDto(String name, Integer age, Integer seatNo) {
+	public PassengerDto(String name, Integer age, String seatNo) {
 		super();
 		this.name = name;
 		this.age = age;

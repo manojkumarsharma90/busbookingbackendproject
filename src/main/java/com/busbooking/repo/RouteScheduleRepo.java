@@ -20,5 +20,6 @@ public interface RouteScheduleRepo extends JpaRepository<RouteSchedule, Integer>
 			@Param("date") LocalDate date
 			);
 	
+	
 
 }

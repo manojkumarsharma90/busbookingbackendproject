@@ -1,4 +1,4 @@
-package com.cg.exception;
+package com.busbooking.exception;
 
 public class SeatNotAvailableException extends RuntimeException {
 

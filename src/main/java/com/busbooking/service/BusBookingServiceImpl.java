@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -17,16 +19,16 @@ import com.busbooking.entity.Role;
 import com.busbooking.entity.RolePk;
 import com.busbooking.entity.RouteSchedule;
 import com.busbooking.entity.User;
+import com.busbooking.exception.CustomerNotFoundException;
+import com.busbooking.exception.InvalidBookingException;
+import com.busbooking.exception.ScheduleNotFoundException;
+import com.busbooking.exception.SeatNotAvailableException;
 import com.busbooking.repo.BusBookingRepo;
 import com.busbooking.repo.CustomerRepo;
 import com.busbooking.repo.PassengerRepo;
 import com.busbooking.repo.RoleRepo;
 import com.busbooking.repo.RouteScheduleRepo;
 import com.busbooking.repo.UserRepo;
-import com.cg.exception.CustomerNotFoundException;
-import com.cg.exception.InvalidBookingException;
-import com.cg.exception.ScheduleNotFoundException;
-import com.cg.exception.SeatNotAvailableException;
 
 @Service
 public class BusBookingServiceImpl implements BusBookingService{
@@ -49,8 +51,8 @@ public class BusBookingServiceImpl implements BusBookingService{
 	@Autowired
 	private RoleRepo roleRepo;
 	
-//    @Autowired
-//    private PasswordEncoder passwordEncoder;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 	
 	
 	@Override
@@ -65,10 +67,14 @@ public class BusBookingServiceImpl implements BusBookingService{
 		
 		if(dto.getPassenger()==null || dto.getPassenger().isEmpty()) {
 			throw new InvalidBookingException("At least One Passenger is Required for Bus Booking.");
+			
 		}
 		
-		Customer customer=customerRepo.findById(dto.getCustId()).orElseThrow(()-> 
-		new CustomerNotFoundException("customer Not found with this id"+dto.getCustId()));
+		  Authentication auth = SecurityContextHolder.getContext().getAuthentication(); // change in this code done by me 
+		    String username = auth.getName();
+		
+		Customer customer = customerRepo.findByUsername(username)
+			    .orElseThrow(() -> new CustomerNotFoundException("Customer not found"));
 		
 		RouteSchedule schedule=repo.findById(dto.getSchId()).orElseThrow(()-> new ScheduleNotFoundException("schedule not found with this id "+dto.getSchId()));
 		
@@ -114,13 +120,11 @@ public class BusBookingServiceImpl implements BusBookingService{
         }
 
      
-        // 🔥 3. Encrypt password
-//        String encodedPassword = passwordEncoder.encode(dto.getPassword());
-
+      
         // 🔥 4. Save into USERS table
         User user = new User();
         user.setUserName(dto.getUserName());
-        user.setPassword(dto.getPassword());
+        user.setPassword(passwordEncoder.encode(dto.getPassword())); 
         user.setEnabled(true);
         userRepo.save(user);
 
@@ -146,6 +150,15 @@ public class BusBookingServiceImpl implements BusBookingService{
 		
 		
 		return "Customer Added with userName "+dto.getUserName();
+	}
+
+	@Override
+	public RouteSchedule getSchedulebyId(Integer id) {
+		return repo.findById(id).orElseThrow(()->new RuntimeException("schedule not found"));
+	}
+	
+	public List<String> getBookedSeats(Integer scheduleId) {
+	    return passengerRepo.findBookedSeatsByScheduleId(scheduleId);
 	}
 
 }

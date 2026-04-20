@@ -21,7 +21,7 @@ public class RouteSchedule {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "rs_id")
-	@JsonIgnore
+	
 	private Integer rsId;
 
 	@Column(name = "departure_time")

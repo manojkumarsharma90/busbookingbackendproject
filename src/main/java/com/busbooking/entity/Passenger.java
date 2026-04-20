@@ -25,7 +25,7 @@ public class Passenger {
 	private Integer passengerAge;
 	
 	@Column(name="seat_no")
-	private Integer seatNo;
+	private String seatNo;
 	
 	@ManyToOne
 	@JoinColumn(name="b_id")
@@ -37,7 +37,7 @@ public class Passenger {
 	}
 	
 
-	public Passenger(Integer passengerId, String passengerName, Integer passengerAge, Integer seatNo,
+	public Passenger(Integer passengerId, String passengerName, Integer passengerAge, String seatNo,
 			BusBooking busBooking) {
 		super();
 		this.passengerId = passengerId;
@@ -72,11 +72,11 @@ public class Passenger {
 		this.passengerAge = passengerAge;
 	}
 
-	public Integer getSeatNo() {
+	public String getSeatNo() {
 		return seatNo;
 	}
 
-	public void setSeatNo(Integer seatNo) {
+	public void setSeatNo(String seatNo) {
 		this.seatNo = seatNo;
 	}
 

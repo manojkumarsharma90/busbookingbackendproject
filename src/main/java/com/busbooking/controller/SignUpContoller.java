@@ -1,5 +1,8 @@
 package com.busbooking.controller;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,11 +25,13 @@ public class SignUpContoller {
     private BusBookingService service;
 
     @PostMapping("/signup")
-    public ResponseEntity<String> signup(@Valid @RequestBody SignUpRequestDto dto) {
+    public ResponseEntity<Map<String, String>> signup(@Valid @RequestBody SignUpRequestDto dto) {
 
         service.signup(dto);
 
-        return new ResponseEntity<>("user registred successfully ",HttpStatus.CREATED);
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "User registered successfully");
 
-}
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
 }

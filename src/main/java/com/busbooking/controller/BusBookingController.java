@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,5 +48,17 @@ public class BusBookingController {
     	return new ResponseEntity<>(book,HttpStatus.CREATED);
     	
     }
+    
+    @GetMapping("/schedules/{id}")
+    public ResponseEntity<RouteSchedule> getScheduleById(@PathVariable Integer id){
+    	return new ResponseEntity<RouteSchedule>(service.getSchedulebyId(id),HttpStatus.OK);
+    }
+    
+    @GetMapping("/schedules/{id}/seats")
+    public ResponseEntity<List<String>> getBookedSeats(@PathVariable Integer id) {
+        return ResponseEntity.ok(service.getBookedSeats(id));
+    }
 
+    
+    
 }

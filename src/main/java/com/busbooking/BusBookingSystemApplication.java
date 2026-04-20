@@ -13,9 +13,5 @@ public class BusBookingSystemApplication {
 		SpringApplication.run(BusBookingSystemApplication.class, args);
 	}
 	
-//	@Bean
-//	public PasswordEncoder passwordEncoder() {
-//	    return new BCryptPasswordEncoder();
-//	}
 
 }
