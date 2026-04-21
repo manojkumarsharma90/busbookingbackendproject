@@ -23,6 +23,7 @@ import com.busbooking.exception.CustomerNotFoundException;
 import com.busbooking.exception.InvalidBookingException;
 import com.busbooking.exception.ScheduleNotFoundException;
 import com.busbooking.exception.SeatNotAvailableException;
+import com.busbooking.exception.UserNameAlreadyExistException;
 import com.busbooking.repo.BusBookingRepo;
 import com.busbooking.repo.CustomerRepo;
 import com.busbooking.repo.PassengerRepo;
@@ -53,10 +54,15 @@ public class BusBookingServiceImpl implements BusBookingService{
 	
     @Autowired
     private PasswordEncoder passwordEncoder;
+    
+    
+   
 	
 	
 	@Override
 	public List<RouteSchedule> getSchedules(String src, String dest, LocalDate dt) {
+		
+		validateTravelDate(dt);
 		
 		return repo.getSchedules(src,dest,dt);
 		
@@ -64,6 +70,9 @@ public class BusBookingServiceImpl implements BusBookingService{
 	
 	@Override
 	public BusBooking bookBus(BookingDto dto) {
+		
+		
+		
 		
 		if(dto.getPassenger()==null || dto.getPassenger().isEmpty()) {
 			throw new InvalidBookingException("At least One Passenger is Required for Bus Booking.");
@@ -116,7 +125,7 @@ public class BusBookingServiceImpl implements BusBookingService{
 		
 		// 🔥 1. Check username already exists
         if (userRepo.existsById(dto.getUserName())) {
-            throw new RuntimeException("Username already exists");
+            throw new UserNameAlreadyExistException("Username already exists");
         }
 
      
@@ -154,11 +163,36 @@ public class BusBookingServiceImpl implements BusBookingService{
 
 	@Override
 	public RouteSchedule getSchedulebyId(Integer id) {
-		return repo.findById(id).orElseThrow(()->new RuntimeException("schedule not found"));
+		return repo.findById(id).orElseThrow(()->new ScheduleNotFoundException("schedule not found"));
 	}
 	
 	public List<String> getBookedSeats(Integer scheduleId) {
 	    return passengerRepo.findBookedSeatsByScheduleId(scheduleId);
+	}
+
+	
+	@Override
+	public List<BusBooking> getBookingByCustomer(Integer custId) {
+		
+		
+		return bookingRepo.findByCustomerCustId( custId);
+	}
+	
+	
+	public Integer getCustomerId() {
+		  Authentication auth = SecurityContextHolder.getContext().getAuthentication(); // change in this code done by me 
+		    String username = auth.getName();
+		return customerRepo.getCustomerId(username);
+	}
+
+	@Override
+	public void validateTravelDate(LocalDate travelDate) {
+		  LocalDate today = LocalDate.now();
+
+		    if (travelDate.isBefore(today)) {
+		        throw new IllegalArgumentException("Travel date cannot be in the past");
+		    }
+		
 	}
 
 }

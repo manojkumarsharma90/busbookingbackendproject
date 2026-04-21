@@ -1,5 +1,7 @@
 package com.busbooking.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,6 +31,7 @@ public class Passenger {
 	
 	@ManyToOne
 	@JoinColumn(name="b_id")
+	@JsonIgnore
 	private BusBooking busBooking;
 	
 	

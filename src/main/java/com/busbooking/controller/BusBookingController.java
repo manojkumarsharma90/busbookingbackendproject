@@ -1,5 +1,6 @@
 package com.busbooking.controller;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -58,7 +59,16 @@ public class BusBookingController {
     public ResponseEntity<List<String>> getBookedSeats(@PathVariable Integer id) {
         return ResponseEntity.ok(service.getBookedSeats(id));
     }
-
+    
+    
+    @GetMapping("/bookings")
+    public ResponseEntity<List<BusBooking>> getAllBookingsForCustomer( ){
+    	Integer id=service.getCustomerId();
+    	return ResponseEntity.ok(service.getBookingByCustomer(id));
+    	
+    }
+    
+  
     
     
 }

@@ -1,6 +1,7 @@
 package com.busbooking.entity;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -48,6 +50,17 @@ public class BusBooking {
 	  @ManyToOne
 	    @JoinColumn(name = "rs_id") // FK
 	    private RouteSchedule schedule;
+	  
+	  @OneToMany(mappedBy = "busBooking")
+	  private Set<Passenger> psgSet;
+
+	  public Set<Passenger> getPsgSet() {
+		return psgSet;
+	}
+
+	  public void setPsgSet(Set<Passenger> psgSet) {
+		  this.psgSet = psgSet;
+	  }
 
 	  public Integer getBid() {
 		  return bid;

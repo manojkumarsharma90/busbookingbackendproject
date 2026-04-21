@@ -20,5 +20,14 @@ public interface BusBookingService {
 	  public String signup(SignUpRequestDto dto);
 	  
 	  public List<String> getBookedSeats(Integer scheduleId);
+	  
+	  public List<BusBooking> getBookingByCustomer(Integer custId);
+	  
+	  public Integer getCustomerId();
+	  
+	  public void validateTravelDate(LocalDate travelDate);
+	  
+	  
+	  
 
 }
